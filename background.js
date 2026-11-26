@@ -1,5 +1,13 @@
 let shift = false;
 
+// Only tabs matching both patterns are protected; Ctrl+W closes every other tab as usual.
+const PROTECTED_URL = /^https?:\/\/[^\/]*ilo[^\/]*\/.*restgui\/vconsole/i;
+const PROTECTED_TITLE = /PowerEdge/;
+
+function isProtected(tab) {
+  return PROTECTED_URL.test(tab.url) && PROTECTED_TITLE.test(tab.title);
+}
+
 function initializePreventCtrlW() {
   if (!window._preventCtrlW) {
     window._preventCtrlW = true;
@@ -39,6 +47,15 @@ chrome.commands.onCommand.addListener(async (command) => {
       currentWindow: true,
     });
     if (!tab) return;
+
+    if (!isProtected(tab)) {
+      if (command == "prevent-close-all") {
+        await chrome.windows.remove(tab.windowId);
+      } else {
+        await chrome.tabs.remove(tab.id);
+      }
+      return;
+    }
 
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
