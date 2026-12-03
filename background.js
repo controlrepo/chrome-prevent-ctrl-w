@@ -1,7 +1,7 @@
 let shift = false;
 
 // Only tabs matching both patterns are protected; Ctrl+W closes every other tab as usual.
-const PROTECTED_URL = /^https?:\/\/[^\/]*ilo[^\/]*\/.*restgui\/vconsole/i;
+const PROTECTED_URL = /^https?:\/\/(10\.240\.|[^\/]*ilo)[^\/]*\/.*restgui\/vconsole/i;
 const PROTECTED_TITLE = /PowerEdge/;
 
 function isProtected(tab) {

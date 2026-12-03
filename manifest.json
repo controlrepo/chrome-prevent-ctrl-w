@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Prevent Ctrl+W",
-  "version": "1.2",
+  "version": "1.3",
   "description": "Overwrite the Ctrl+W shortcut - use chrome://extensions/shortcuts to set up",
   "commands": {
     "close-active": {
