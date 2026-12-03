@@ -8,7 +8,8 @@ A Chromium extension to overwrite the `Ctrl + W` shortcut from closing the activ
 
 This fork preserves the original purpose of crtl+w while protecting only iDRAC virtual console tabs: if the hostname contains `ilo`, the URL contains `restgui/vconsole`, and the title contains `PowerEdge`, `Ctrl + W` does nothing, but in every other tab it works as usual. Finally your bash muscle memory is not driving you mad ;)
 
-To change which tabs are protected, edit `PROTECTED_URL` and `PROTECTED_TITLE` at the top of `background.js`. Hardcoded is ugly, but keeps the extension very lean.
+To change which tabs are protected, edit `PROTECTED_URL` and `PROTECTED_TITLE` at the top of `background.js`. Hardcoded is ugly, but allows for
+matching hostnames/subdomains/networks anyway, and keeps the extension very lean.
 
 ## Install and setup
 
